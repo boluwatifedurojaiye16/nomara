@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOMARA Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <style>
+    :root{--bg:#f7f3ec;--panel:#fff;--ink:#241c18;--muted:#796b63;--gold:#c89a44;--line:#e7dfd3;--danger:#b33a2b;--success:#2e7d52;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}.sidebar{background:#1d1714;color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh}.brand{font:600 30px var(--serif);letter-spacing:.12em;color:#dac18a}.brand small{display:block;color:#c89a44;font:700 10px var(--sans);letter-spacing:.14em;margin-top:5px}
+    .nav{display:grid;gap:7px;margin-top:28px}.nav button{border:0;border-radius:10px;padding:12px 14px;text-align:left;background:transparent;color:#dcd3cd;font-weight:700}.nav button.active{background:rgba(200,154,68,.16);color:#edc875}
+    .main{min-width:0}.topbar{height:72px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.topbar h1{font:600 32px var(--serif);margin:0}.topbar-actions{display:flex;gap:10px}.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--gold);color:#171717;font-weight:800}.btn.alt{background:#eadfc9}.btn.danger{background:#feeae6;color:var(--danger)}.icon-btn{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 12px}
+    .content{padding:24px}.view{display:none}.view.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font:600 34px var(--serif);margin-top:6px}.stat span{color:var(--muted)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.panel h2{font:600 26px var(--serif);margin:0 0 14px}.toolbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:14px}.search{width:min(360px,100%);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:12px;text-transform:uppercase}.product-thumb{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#eee}.actions{display:flex;gap:6px}    .actions button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 9px}.status{border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800;background:#eef7ef;color:var(--success)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:grid;gap:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}.field textarea{min-height:76px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.span2{grid-column:1/-1}.modal{position:fixed;inset:0;background:rgba(25,18,15,.62);display:none;place-items:center;padding:20px;z-index:50}.modal.open{display:grid}.modal-card{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:22px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font:600 30px var(--serif);margin:0}.toast{position:fixed;right:18px;bottom:18px;background:#231c18;color:#fff;border-radius:12px;padding:12px 16px;display:none}.toast.show{display:block}.delivery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.delivery-card{border:1px solid var(--line);border-radius:14px;padding:14px}.delivery-card h3{font:600 22px var(--serif);margin:0 0 12px}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{position:fixed;z-index:40;left:-260px;width:240px;transition:.2s}.sidebar.open{left:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.delivery-grid,.form-grid,.grid{grid-template-columns:1fr}.topbar{padding:0 14px}.content{padding:14px}.table-wrap{overflow:auto}table{min-width:760px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">NOMARA<small>Admin dashboard</small></div>
+    <nav class="nav">
+      <button class="active" data-view="overview">Overview</button>
+      <button data-view="products">Products</button>
+      <button data-view="orders">Orders</button>
+      <button data-view="customers">Customers</button>
+      <button data-view="deliveries">Deliveries</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px"><button class="icon-btn" id="menuBtn">Menu</button><h1 id="pageTitle">Overview</h1></div>
+      <div class="topbar-actions"><a class="btn alt" href="NOMARA%20%E2%80%93%20Adorn%20Your%20Essence%20(1).html" style="text-decoration:none">View store</a><button class="icon-btn" id="syncBtn">Sync</button></div>
+    </header>
+    <div class="content">
+      <section class="view active" id="overviewView"></section>
+      <section class="view" id="productsView"></section>
+      <section class="view" id="ordersView"></section>
+      <section class="view" id="customersView"></section>
+      <section class="view" id="deliveriesView"></section>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="productModal">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="productModalTitle">Add product</h2><button class="icon-btn" type="button" id="closeProductModal">Close</button></div>
+    <form id="productForm" class="form-grid">
+      <input type="hidden" id="productId">
+      <label class="field">Product name<input id="productName" required></label>
+      <label class="field">Category<select id="productCategory" required><option value="Necklaces">Necklaces</option><option value="Earrings">Earrings</option><option value="Rings">Rings</option><option value="Hair Clips">Hair Clips</option><option value="Anklets">Anklets</option><option value="Bracelets">Bracelets</option></select></label>
+      <label class="field">Price (₦)<input id="productPrice" type="number" min="0" step="500" required></label>
+      <label class="field">Stock<input id="productStock" type="number" min="0" required></label>
+      <label class="field">Rating<input id="productRating" type="number" min="1" max="5" step="0.1" value="4.8" required></label>
+      <label class="field">Image URL<input id="productImage" type="url" placeholder="https://..."></label>
+      <label class="field span2">Description<textarea id="productDescription"></textarea></label>
+      <label class="field"><span><input id="productNew" type="checkbox"> New arrival</span></label>
+      <label class="field"><span><input id="productBest" type="checkbox"> Best seller</span></label>
+      <div class="span2" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn alt" id="cancelProduct">Cancel</button><button type="submit" class="btn">Save product</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script>
+const SUPABASE_CFG=window.NOMARA_SUPABASE||{};
+const supabaseClient=SUPABASE_CFG.client;
+const DATA_KEY='nomaraAdminDataV2';
+const money=v=>'₦'+Number(v||0).toLocaleString('en-NG');
+
+const categoryCatalog={
+  Necklaces:{image:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80',names:['Aurelia Gold Pendant','Opale Layered Necklace','Celeste Pearl Strand','Luna Fine Chain','Serena Diamond Pendant','Soleil Charm Necklace','Amara Gold Collar','Elara Station Necklace','Nora Pearl Lariat','Eden Rope Chain','Iris Crystal Pendant','Aria Tennis Necklace','Maya Coin Necklace','Zuri Crescent Pendant','Luxe Letter Necklace']},
+  Earrings:{image:'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=900&q=80',names:['Celeste Pearl Earrings','Soleil Hoop Earrings','Aurelia Drop Earrings','Solstice Stud Earrings','Mira Crystal Hoops','Zara Pearl Huggies','Iris Gold Studs','Amara Chandeliers','Luna Teardrop Earrings','Nyla Statement Hoops','Eden Pearl Drops','Aria Ribbon Earrings','Maya Sculptural Hoops','Zuri Star Studs','Elara Gem Earrings']},
+  Rings:{image:'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=80',names:['Solstice Gold Ring','Aurelia Signet Ring','Celeste Pearl Ring','Nora Diamond Band','Amara Sculpted Band','Iris Crystal Ring','Maya Stacking Ring','Zuri Dome Ring','Luna Emerald Ring','Eden Twist Ring','Elara Eternity Band','Serena Signet Ring','Mira Gemstone Ring','Zara Pearl Band','Aria Halo Ring']},
+  Bracelets:{image:'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80',names:['Élan Crystal Bracelet','Amara Gold Cuff','Celeste Pearl Bracelet','Nora Tennis Bracelet','Solstice Chain Bracelet','Iris Charm Bracelet','Zuri Bangle','Luna Gem Bracelet','Maya Rope Bracelet','Eden Beaded Bracelet','Serena Link Bracelet','Aurelia Heart Bracelet','Mira Crystal Cuff','Zara Pearl Strand','Elara Fine Chain Bracelet']},
+  Anklets:{image:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80',names:['Marée Gold Anklet','Soleil Chain Anklet','Celeste Pearl Anklet','Amara Coin Anklet','Luna Crystal Anklet','Zuri Rope Anklet','Nora Fine Chain','Iris Charm Anklet','Maya Beaded Anklet','Eden Heart Anklet','Serena Slider Anklet','Aurelia Star Anklet','Mira Gem Anklet','Zara Shell Anklet','Elara Bar Anklet']},
+  'Hair Clips':{image:'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80',names:['Lune Pearl Hair Clip','Soleil Gold Barrette','Celeste Crystal Clip','Amara Pearl Claw','Iris Bow Clip','Zuri Statement Clip','Luna Side Clip','Nora Pearl Pin','Maya Gold Barrette','Eden Gem Clip','Serena Side Comb','Aurelia Floral Clip','Mira Crystal Pin','Zara Chain Barrette','Elara Pearl Comb']}
+};
+let productCounter=1;
+const defaultProducts=Object.entries(categoryCatalog).flatMap(([category,config],categoryIndex)=>config.names.map((name,index)=>({id:'p'+(productCounter++),name,category,price:18500+((categoryIndex*7+index*3)%12)*3500,stock:12+((index*7)%48),rating:4.5+(index%5)*0.1,new:index<4,best:index%5===0,image:config.image+'&product='+name,description:'A refined NOMARA '+category.toLowerCase()+' piece.'})));
+const defaultData={
+  products:defaultProducts,
+  orders:[],
+  customers:[],
+  coupons:[],
+  banners:[{id:'b1',title:'Adorn Your Essence',active:true}],
+  deliverySettings:{
+    freeThreshold:50000,
+    methods:[
+      {name:'Standard',price:3500,days:'3-5 business days'},
+      {name:'Express',price:7500,days:'1-2 business days'},
+      {name:'Same day',price:12000,days:'Same day in Lagos'}
+    ]
+  }
+};
+
+function loadLocal(){
+  try{const raw=localStorage.getItem(DATA_KEY);if(raw)return JSON.parse(raw)}catch(e){}
+  return structuredClone(defaultData);
+}
+let data=loadLocal();
+function ensureData(){
+  if(!Array.isArray(data.products))data.products=[];
+  if(!Array.isArray(data.orders))data.orders=[];
+  if(!Array.isArray(data.customers))data.customers=[];
+  if(!data.deliverySettings)data.deliverySettings=structuredClone(defaultData.deliverySettings);
+  if(!Array.isArray(data.deliverySettings.methods))data.deliverySettings.methods=structuredClone(defaultData.deliverySettings.methods);
+  if(data.deliverySettings.methods.length<3)data.deliverySettings.methods=structuredClone(defaultData.deliverySettings.methods);
+}
+ensureData();
+async function hydrate(){
+  if(!supabaseClient||!SUPABASE_CFG.configured)return;
+  const{data:row,error}=await supabaseClient.from('admin_state').select('payload').eq('id','nomara').maybeSingle();
+  if(!error&&row&&row.payload){data=row.payload;ensureData();localStorage.setItem(DATA_KEY,JSON.stringify(data));renderAll()}
+}
+async function saveData(message='Changes saved'){
+  ensureData();
+  localStorage.setItem(DATA_KEY,JSON.stringify(data));
+  if(supabaseClient&&SUPABASE_CFG.configured){
+    const{error}=await supabaseClient.from('admin_state').upsert({id:'nomara',payload:data},{onConflict:'id'});
+    if(error){toast('Saved locally. Cloud sync failed: '+error.message);return}
+  }
+  toast(message);
+  renderAll();
+}
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500)}
+
+function switchView(name){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(name+'View').classList.add('active');
+  document.getElementById('pageTitle').textContent=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById('sidebar').classList.remove('open');
+}
+document.querySelectorAll('.nav button').forEach(button=>button.onclick=()=>switchView(button.dataset.view));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('syncBtn').onclick=()=>hydrate().then(()=>toast('Dashboard synchronized'));
+
+function renderOverview(){
+  const revenue=data.orders.reduce((sum,o)=>sum+Number(o.total||0),0);
+  document.getElementById('overviewView').innerHTML=`<div class="stats"><div class="stat"><span>Products</span><strong>${data.products.length}</strong></div><div class="stat"><span>Orders</span><strong>${data.orders.length}</strong></div><div class="stat"><span>Customers</span><strong>${data.customers.length}</strong></div><div class="stat"><span>Revenue</span><strong>${money(revenue)}</strong></div></div><div class="panel"><h2>Recent orders</h2>${ordersTable(data.orders.slice(0,8))}</div>`;
+}
+function renderProducts(){
+  document.getElementById('productsView').innerHTML=`<div class="panel"><div class="toolbar"><input class="search" id="productSearch" placeholder="Search products"><button class="btn" id="addProductBtn">Add product</button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Rating</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div></div>`;
+  const draw=filter=>{
+    const term=String(filter||'').toLowerCase();
+    document.getElementById('productRows').innerHTML=data.products.filter(p=>`${p.name} ${p.category}`.toLowerCase().includes(term)).map(p=>`<tr><td><div style="display:flex;align-items:center;gap:10px"><img class="product-thumb" src="${p.image||''}" alt=""><strong>${p.name}</strong></div></td><td>${p.category}</td><td>${money(p.price)}</td><td>${p.stock||0}</td><td>${p.rating||0}</td><td><div class="actions"><button data-edit="${p.id}">Edit</button><button class="danger" data-delete="${p.id}" style="color:var(--danger)">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="6">No products found.</td></tr>';
+  };
+  draw('');
+  document.getElementById('productSearch').oninput=e=>draw(e.target.value);
+  document.getElementById('addProductBtn').onclick=()=>openProductModal();
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openProductModal(b.dataset.edit));
+  document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('Remove this product?')){data.products=data.products.filter(p=>p.id!==b.dataset.delete);saveData('Product removed')}});
+}
+function openProductModal(id){
+  const product=id?data.products.find(p=>p.id===id):null;
+  document.getElementById('productModalTitle').textContent=product?'Edit product':'Add product';
+  document.getElementById('productId').value=product?.id||'';
+  document.getElementById('productName').value=product?.name||'';
+  document.getElementById('productCategory').value=product?.category||'Necklaces';
+  document.getElementById('productPrice').value=product?.price||'';
+  document.getElementById('productStock').value=product?.stock||0;
+  document.getElementById('productRating').value=product?.rating||4.8;
+  document.getElementById('productImage').value=product?.image||'';
+  document.getElementById('productDescription').value=product?.description||'';
+  document.getElementById('productNew').checked=Boolean(product?.new);
+  document.getElementById('productBest').checked=Boolean(product?.best);
+  document.getElementById('productModal').classList.add('open');
+}
+function closeProductModal(){document.getElementById('productModal').classList.remove('open')}
+document.getElementById('closeProductModal').onclick=closeProductModal;
+document.getElementById('cancelProduct').onclick=closeProductModal;
+document.getElementById('productForm').onsubmit=e=>{
+  e.preventDefault();
+  const id=document.getElementById('productId').value;
+  const product={id:id||'p'+Date.now(),name:document.getElementById('productName').value.trim(),category:document.getElementById('productCategory').value,price:Number(document.getElementById('productPrice').value),stock:Number(document.getElementById('productStock').value),rating:Number(document.getElementById('productRating').value),image:document.getElementById('productImage').value.trim(),description:document.getElementById('productDescription').value.trim(),new:document.getElementById('productNew').checked,best:document.getElementById('productBest').checked};
+  if(id){const i=data.products.findIndex(p=>p.id===id);if(i>=0)data.products[i]=product}else data.products.unshift(product);
+  closeProductModal();saveData(id?'Product updated':'Product added');
+};
+
+function ordersTable(orders){
+  if(!orders.length)return'<p style="color:var(--muted)">No orders yet.</p>';
+  return `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Delivery</th><th>Status</th></tr></thead><tbody>${orders.map(o=>`<tr><td><strong>${o.id}</strong></td><td>${o.customer||''}<br><small>${o.email||''}</small></td><td>${o.items||0}</td><td>${money(o.total)}</td><td>${o.deliveryMethod||'Standard'}</td><td><span class="status">${o.status||'Paid'}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderOrders(){document.getElementById('ordersView').innerHTML=`<div class="panel"><h2>All orders</h2>${ordersTable(data.orders)}</div>`}
+function renderCustomers(){
+  const customers=data.customers.length?data.customers:data.orders.map((o,i)=>({id:'C-'+(i+1),name:o.customer,email:o.email,totalSpend:o.total}));
+  document.getElementById('customersView').innerHTML=`<div class="panel"><h2>Customers</h2>${customers.length?`<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Email</th><th>Total spent</th></tr></thead><tbody>${customers.map(c=>`<tr><td>${c.name||''}</td><td>${c.email||''}</td><td>${money(c.totalSpend||c.total)}</td></tr>`).join('')}</tbody></table></div>`:'<p style="color:var(--muted)">No customers yet.</p>'}`;
+}
+function renderDeliveries(){
+  const settings=data.deliverySettings;
+  document.getElementById('deliveriesView').innerHTML=`<div class="grid"><div class="panel"><h2>Delivery methods</h2><div class="delivery-grid">${settings.methods.map((method,index)=>`<div class="delivery-card"><h3>${method.name}</h3><label class="field">Price (₦)<input type="number" min="0" data-delivery-price="${index}" value="${method.price}"></label><label class="field" style="margin-top:10px">Delivery time<input data-delivery-days="${index}" value="${method.days||''}"></label></div>`).join('')}</div></div><div class="panel"><h2>Free delivery</h2><label class="field">Free delivery when order subtotal reaches (₦)<input id="freeThreshold" type="number" min="0" value="${settings.freeThreshold||0}"></label><p style="color:var(--muted)">When enabled, this threshold applies to all three delivery methods.</p></div></div><div style="display:flex;justify-content:flex-end"><button class="btn" id="saveDeliveries">Save delivery settings</button></div>`;
+  document.getElementById('saveDeliveries').onclick=()=>{
+    settings.methods.forEach((method,index)=>{method.price=Number(document.querySelector(`[data-delivery-price="${index}"]`).value||0);method.days=document.querySelector(`[data-delivery-days="${index}"]`).value.trim()});
+    settings.freeThreshold=Number(document.getElementById('freeThreshold').value||0);
+    saveData('Delivery settings saved');
+  };
+}
+function renderAll(){ensureData();renderOverview();renderProducts();renderOrders();renderCustomers();renderDeliveries()}
+renderAll();
+hydrate();
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOMARA Admin | Private Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #120e0d;
+      --panel: #1a1413;
+      --panel-soft: #211b18;
+      --gold: #d7b06d;
+      --brown: #f7efe9;
+      --muted: #d9cabd;
+      --line: rgba(255,255,255,0.08);
+      --error: #ff8d83;
+      --success: #9fe0b0;
+      --shadow: rgba(0, 0, 0, 0.28);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Manrope', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, rgba(215,176,109,0.22), transparent 35%), linear-gradient(135deg, #120e0d 0%, #1a1413 100%);
+      color: var(--brown);
+      font-family: var(--sans);
+      padding: 24px;
+    }
+    .card {
+      width: min(100%, 480px);
+      background: rgba(21,17,15,0.94);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: 0 22px 45px var(--shadow);
+      padding: 32px 28px;
+    }
+    .brand {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-family: var(--serif);
+      font-size: 48px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      line-height: 1;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 6vw, 58px);
+      line-height: 0.9;
+      color: #fffaf4;
+    }
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    form {
+      display: grid;
+      gap: 16px;
+    }
+    label {
+      display: grid;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+    input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.03);
+      color: #fff;
+      font: inherit;
+    }
+    input:focus {
+      outline: 2px solid rgba(215,176,109,0.7);
+      border-color: transparent;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dcc18b, #c89a44);
+      color: #1f1613;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 24px rgba(200,154,68,0.25);
+    }
+    button:hover {
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: rgba(215,176,109,0.08);
+      border: 1px solid rgba(215,176,109,0.3);
+      color: var(--gold);
+      box-shadow: none;
+      font-size: 13px;
+      padding: 12px 16px;
+      margin-top: 6px;
+    }
+    .btn-secondary:hover {
+      background: rgba(215,176,109,0.18);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .status {
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .status.error { color: var(--error); }
+    .status.success { color: var(--success); }
+    .demo-hint {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(215,176,109,0.08);
+      border: 1px solid rgba(215,176,109,0.25);
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .demo-hint strong {
+      color: var(--gold);
+    }
+    .meta {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .meta a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">NOMARA</div>
+    <h1>Private admin access</h1>
+    <p>Only authorized NOMARA staff can access this dashboard.</p>
+
+    <form id="adminLoginForm">
+      <label>
+        Admin email
+        <input type="email" id="email" value="admin@nomara.ng" placeholder="admin@nomara.ng" required />
+      </label>
+      <label>
+        Password
+        <input type="password" id="password" placeholder="Enter password" required />
+      </label>
+      <button type="submit" id="submitBtn">Access dashboard</button>
+      <div id="status" class="status" aria-live="polite"></div>
+    </form>
+
+    <div class="meta">
+      <a href="NOMARA%20%E2%80%93%20Adorn%20Your%20Essence%20(1).html">← Back to storefront</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script>
+    const ADMIN_SESSION_KEY = 'nomaraAdminSession';
+    const ADMIN_EMAIL = 'admin@nomara.ng';
+    const SUPABASE_CFG = window.NOMARA_SUPABASE || {};
+
+    async function signInWithSupabase(email, password) {
+      const supabase = SUPABASE_CFG.client;
+      if (!supabase || !SUPABASE_CFG.configured) {
+        return { success: false, reason: 'Supabase client is not fully configured.' };
+      }
+
+      try {
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Connection timed out (3.5s).')), 3500)
+        );
+        const authPromise = supabase.auth.signInWithPassword({ email, password });
+        const { data, error } = await Promise.race([authPromise, timeoutPromise]);
+
+        if (error || !data?.user) {
+          return { success: false, reason: error?.message || 'Invalid Supabase credentials.' };
+        }
+
+        const normalizedEmail = (data.user.email || '').toLowerCase();
+        const allowed = (SUPABASE_CFG.adminEmails || [ADMIN_EMAIL]).map((value) => value.toLowerCase());
+        if (!allowed.includes(normalizedEmail)) {
+          return { success: false, reason: 'Email is authenticated in Supabase but not authorized in adminEmails.' };
+        }
+
+        return { success: true };
+      } catch (err) {
+        return { success: false, reason: err?.message || 'Supabase unreachable.' };
+      }
+    }
+
+    const form = document.getElementById('adminLoginForm');
+    const status = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function setStatus(message, type) {
+      status.textContent = message;
+      status.className = 'status ' + (type || '');
+    }
+
+    async function resumeAuthorizedSession() {
+      if (!SUPABASE_CFG.configured || !SUPABASE_CFG.client) return;
+      const { data, error } = await SUPABASE_CFG.client.auth.getSession();
+      const session = data && data.session;
+      const email = session && session.user && session.user.email;
+      const allowed = (SUPABASE_CFG.adminEmails || [ADMIN_EMAIL]).map(value => value.toLowerCase());
+      if (!error && session && email && allowed.includes(email.toLowerCase())) {
+        localStorage.setItem(ADMIN_SESSION_KEY, 'supabase');
+        window.location.replace('admin.html');
+      }
+    }
+    resumeAuthorizedSession();
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      submitBtn.disabled = true;
+      setStatus('Verifying access...', '');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      // 1. Attempt Supabase Auth
+      let supabaseResult = { success: false };
+      try {
+        supabaseResult = await signInWithSupabase(email, password);
+      } catch (e) {
+        supabaseResult = { success: false, reason: e.message };
+      }
+
+      if (supabaseResult.success) {
+        localStorage.setItem(ADMIN_SESSION_KEY, 'supabase');
+        setStatus('Access granted (Supabase Auth). Redirecting...', 'success');
+        setTimeout(() => { window.location.href = 'admin.html'; }, 300);
+        return;
+      }
+
+      submitBtn.disabled = false;
+      const errorMsg = supabaseResult.reason
+        ? 'Login failed: ' + supabaseResult.reason
+        : 'Incorrect email or password.';
+      setStatus(errorMsg, 'error');
+    });
+  </script>
+</body>
+</html>

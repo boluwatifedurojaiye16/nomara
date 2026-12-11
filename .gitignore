@@ -1,0 +1,9 @@
+# Large archives and source dumps
+*.zip
+Developer Update - August 2026 source code/
+
+# OS and temporary files
+Thumbs.db
+.DS_Store
+*.log
+node_modules/

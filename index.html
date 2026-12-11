@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOMARA – Adorn Your Essence</title>
+<meta http-equiv="refresh" content="0;url=NOMARA%20%E2%80%93%20Adorn%20Your%20Essence%20(1).html">
+<script>window.location.replace('NOMARA%20%E2%80%93%20Adorn%20Your%20Essence%20(1).html');</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--gold:#D4AF77;--bg:#FFFDF8;--beige:#EDE3D5;--brown:#392B25;--black:#171717;--muted:#5E4E45;--ok:#4E7A5A;--err:#A8463A;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--m:clamp(20px,4vw,56px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171310;--beige:#2A211C;--brown:#F1E8DA;--black:#FFFDF8;--muted:#C9B9A8}}
+:root[data-theme="dark"]{--bg:#171310;--beige:#2A211C;--brown:#F1E8DA;--black:#FFFDF8;--muted:#C9B9A8}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--black);font:400 16px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1;letter-spacing:-.02em;margin:0;color:var(--brown)}
+h1{font-size:clamp(56px,9vw,136px)}h2{font-size:clamp(34px,4.6vw,64px)}h3{font-size:24px}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar{background:var(--brown);color:var(--bg);text-align:center;padding:9px var(--m);font-size:14px;cursor:pointer;letter-spacing:.02em}
+header{display:flex;align-items:center;gap:24px;padding:18px var(--m);background:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:15;border-bottom:1px solid rgba(57,43,37,.06)}
+.logo{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--brown)}
+.logo-mark{display:inline-flex;width:52px;height:52px;flex:0 0 auto;filter:drop-shadow(0 0 12px rgba(212,175,119,.18))}
+.logo-mark svg{display:block;width:100%;height:100%}
+.logo-word{font:600 30px var(--serif);letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--brown)}
+nav{display:flex;gap:20px;flex:1;flex-wrap:wrap;align-items:center;justify-content:center}
+nav a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;font-weight:500;position:relative;transition:color .22s ease,transform .22s ease;padding:6px 0;line-height:1.2;color:var(--brown)}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .22s ease;opacity:.9}
+nav a:hover{color:var(--gold);transform:translateY(-1px)}nav a:hover::after{transform:scaleX(1)}
+
+.tools{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(57,43,37,.025);border:1px solid rgba(57,43,37,.06);border-radius:999px}
+.tools a,.tools button{background:none;border:0;cursor:pointer;padding:8px;text-decoration:none;min-height:44px;border-radius:999px;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.tools a:hover,.tools button:hover{background:rgba(212,175,119,.12);color:var(--gold);transform:translateY(-1px)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid rgba(57,43,37,.08);background:rgba(255,255,255,.35);color:var(--brown)}
+.icon-btn svg{width:18px;height:18px;display:block;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.heart svg{stroke-width:2.1}
+.icon-btn.heart.active{background:rgba(212,175,119,.18);color:var(--gold)}
+#bag{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(57,43,37,.08);border-radius:999px;background:rgba(255,255,255,.35);text-decoration:none;color:var(--brown)}
+#bag svg{width:20px;height:20px;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bag-count{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--gold);color:#171717;border:2px solid var(--bg);display:grid;place-items:center;font-size:11px;font-weight:800;line-height:1}
+.account-btn{display:inline-flex;align-items:center;justify-content:center;padding:0 16px;height:44px;border-radius:999px;border:1px solid rgba(57,43,37,.08);background:rgba(212,175,119,.08);color:var(--brown);text-decoration:none;font-weight:700;white-space:nowrap}
+.account-btn:hover{background:rgba(212,175,119,.16);color:var(--gold)}
+.wish-btn{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(57,43,37,.12);background:rgba(255,255,255,.82);color:var(--brown);cursor:pointer;z-index:2;transition:all .2s ease}
+.wish-btn.active{background:var(--gold);color:#171717;border-color:transparent}
+.wish-btn:hover{transform:translateY(-1px)}
+.wish-btn svg{width:18px;height:18px;display:block;stroke:currentColor;fill:currentColor;stroke-width:0}
+.card{position:relative} .card a{text-decoration:none;display:block} .card .inner{position:relative} .card .color{display:none}
+.burger{display:none}
+.auth-shell{display:grid;place-items:center;padding:72px var(--m) 96px}
+.auth-card{width:min(100%,540px);background:rgba(200,192,180,.88);border:1px solid rgba(57,43,37,.12);border-radius:28px;padding:32px;box-shadow:0 18px 40px rgba(23,19,16,.08)}
+.auth-card h1{font-size:clamp(42px,5vw,68px);margin-bottom:12px;color:var(--brown)}
+.auth-card p{margin:0 0 20px;color:#2d221d;opacity:1}
+.auth-card form{display:grid;gap:16px}
+.auth-card label{display:grid;gap:8px;font-weight:700;color:var(--brown);font-size:15px}
+.auth-card input{padding:14px 16px;border-radius:14px;border:1px solid rgba(57,43,37,.18);background:rgba(255,255,255,.38);color:var(--brown);box-shadow:inset 0 0 0 1px rgba(57,43,37,.02)}
+.auth-card .btn,.auth-card .btn.alt{width:100%;text-align:center}
+.auth-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.auth-message{min-height:22px;font-size:14px;font-weight:700;margin-top:8px;color:var(--brown)}
+.auth-message.error{color:var(--err)}
+.auth-message.success{color:var(--ok)}
+.auth-switch{text-align:center;margin-top:18px;font-size:14px;color:#2d221d;opacity:1}
+.auth-switch a{text-decoration:none;font-weight:700;color:var(--brown)}
+.account-panel{display:grid;gap:18px}
+.account-box{background:rgba(42,31,27,.94);color:#f8f3ee;padding:22px;border-radius:20px;border:1px solid rgba(57,43,37,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.account-box strong{display:block;margin-bottom:8px;color:#f4e5d1}
+@media(max-width:900px){.burger{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:12px var(--m) 24px;flex-direction:column}nav.open{display:flex}header{gap:8px}.logo{flex:1}}
+main{min-height:60vh}section{padding:clamp(56px,9vw,140px) var(--m)}
+.field{background:var(--beige)}
+.btn{display:inline-block;background:var(--gold);color:#171717;border:0;padding:16px 30px;text-decoration:none;font-weight:600;cursor:pointer;font-size:15px;letter-spacing:.04em;border-radius:0;transition:filter .2s ease,transform .2s ease}
+.btn.alt{background:var(--brown);color:var(--bg)}.btn:hover{filter:brightness(.94);transform:translateY(-1px)}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--m);align-items:center;padding-top:clamp(32px,5vw,80px)}
+.hero p{font-size:19px;max-width:46ch;margin:28px 0 36px}.hero .acts{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero .art{aspect-ratio:4/5}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero .art{order:-1;aspect-ratio:1}}
+.art{background:linear-gradient(135deg,var(--beige),#f4ede3);display:grid;place-items:center;overflow:hidden;position:relative;border:1px solid rgba(57,43,37,.08)}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(57,43,37,.08));pointer-events:none}
+.art svg{width:78%;height:auto}
+.art img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.08) brightness(.9);mix-blend-mode:multiply}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:40px}
+.cats a{display:block;text-decoration:none;padding:0;position:relative;transition:transform .22s ease,filter .22s ease;border-radius:22px}
+.cats a:hover{transform:translateY(-4px);filter:saturate(1.04)}
+.cats .art{aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px rgba(23,19,16,.08)}
+.cats .art img{transition:transform .35s ease}
+.cats a:hover .art img{transform:scale(1.04)}
+.cats span{display:block;margin-top:12px;font:500 22px var(--serif);color:var(--brown)}
+.cats a u{display:inline-block;margin-top:4px;color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 16px;margin-top:40px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card .art{aspect-ratio:1;position:relative}
+.card a{text-decoration:none}
+.card h3{font-size:22px;margin-top:12px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.badge{position:absolute;left:0;top:0;background:var(--brown);color:var(--bg);font-size:13px;padding:5px 10px}
+.mini{background:var(--brown);color:var(--bg);border:0;padding:10px 14px;cursor:pointer;margin-top:10px;width:100%;font-weight:600;border-radius:999px;transition:all .2s ease}
+.mini:hover{background:var(--gold);color:#171717}
+.stars{color:var(--gold);letter-spacing:2px}
+.card{background:rgba(255,255,255,.35);border:1px solid rgba(57,43,37,.08);padding:14px;border-radius:24px;box-shadow:0 10px 30px rgba(23,19,16,.04)}
+.card .art{aspect-ratio:1;position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(57,43,37,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.card a{text-decoration:none;display:block}
+.card h3{font-size:22px;margin-top:14px;color:var(--brown)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:center}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.two p{max-width:52ch;font-size:19px;margin:24px 0 32px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.quotes blockquote{margin:0;background:var(--bg);padding:28px;border-radius:20px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+form.nl{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+input,select,textarea{background:var(--bg);border:2px solid var(--beige);padding:14px;min-width:0;width:100%;border-radius:10px}
+form.nl input{flex:1;min-width:240px;width:auto}
+footer{background:var(--brown);color:var(--bg);padding:72px var(--m) 32px}
+footer a{display:block;text-decoration:none;padding:4px 0;opacity:.9}
+footer a:hover{opacity:1;color:var(--gold)}
+.fcols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}}
+.big{font:600 clamp(56px,16vw,230px)/.9 var(--serif);letter-spacing:.1em;color:var(--gold);margin-top:56px}
+footer small{display:block;margin-top:24px;opacity:.8}
+.tools-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:28px;padding:10px 14px;border:1px solid rgba(57,43,37,.08);border-radius:20px;background:rgba(255,255,255,.4)}
+.chip{background:var(--beige);border:0;padding:10px 18px;cursor:pointer;border-radius:999px;transition:all .2s ease;font-weight:500;color:var(--brown)}
+.chip:hover{filter:brightness(.98)}
+.chip[aria-pressed=true]{background:var(--gold);color:#171717;font-weight:700;box-shadow:0 8px 18px rgba(212,175,119,.25)}
+.pd{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--m)}
+@media(max-width:800px){.pd{grid-template-columns:1fr}}
+.pd .art{aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--bg);box-shadow:0 18px 40px rgba(23,19,16,.08)}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.thumbs .art{aspect-ratio:1;border-radius:16px;overflow:hidden;cursor:pointer}
+.prod-copy{padding-top:8px}
+.prod-copy h1{margin-bottom:10px}
+.prod-copy p{margin:0 0 18px}
+.qty{display:inline-flex;align-items:center;background:var(--beige);border-radius:999px;overflow:hidden}
+.qty button{background:none;border:0;width:44px;height:44px;cursor:pointer;font-size:20px}
+.qty b{min-width:32px;text-align:center;font-weight:700}
+.sw{display:flex;gap:10px;margin:8px 0 20px}
+.sw button{width:36px;height:36px;border:3px solid var(--bg);cursor:pointer;border-radius:50%;outline:2px solid var(--beige)}
+.sw button[aria-pressed=true]{outline-color:var(--brown);transform:scale(1.08)}
+.ci{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:16px 0;background:none;border-bottom:1px solid rgba(57,43,37,.08)}
+.ci .art{aspect-ratio:1;border-radius:16px;overflow:hidden}
+.ci h3{margin-bottom:6px}
+.sum{background:var(--beige);padding:28px;border-radius:24px;box-shadow:0 12px 30px rgba(23,19,16,.04)}
+.sum h3{margin-bottom:14px}
+.sum p{display:flex;justify-content:space-between;margin:10px 0;gap:20px}
+.sum .btn{width:100%;text-align:center;margin-top:10px}
+.lay{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--m);align-items:start}
+@media(max-width:800px){.lay{grid-template-columns:1fr}}
+fieldset{border:0;padding:0;margin:0 0 32px;display:grid;gap:12px}
+legend{font:500 28px var(--serif);margin-bottom:12px;color:var(--brown)}
+.opt{display:flex;gap:12px;align-items:center;background:var(--beige);padding:14px;cursor:pointer;border-radius:12px}
+.opt input{width:auto}
+.stick{display:none}
+@media(max-width:800px){.stick{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px var(--m) calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);z-index:14;box-shadow:0 -10px 25px rgba(0,0,0,.1)}.stick .btn{width:100%}}
+.note{background:var(--beige);padding:16px;margin-top:16px;font-size:14px;border-radius:14px}
+.ok{color:var(--ok);font-weight:600}
+.home-shell{background:radial-gradient(circle at top left,rgba(212,175,119,.18),transparent 30%),linear-gradient(135deg,#2d221f 0%,#1c1715 100%);color:var(--bg);padding:0 0 120px;position:relative}
+.home-shell::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));pointer-events:none}
+.home-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);max-width:1400px;margin:0 auto;padding:clamp(24px,4vw,54px) var(--m) 0;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;padding:8px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.04);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.home-hero-copy h1{font-size:clamp(52px,8vw,126px);line-height:.9;color:var(--bg);letter-spacing:-.05em}
+.home-hero-copy p{font-size:clamp(18px,2vw,24px);max-width:40ch;color:rgba(255,255,255,.82);margin:22px 0 32px}
+.hero-acts{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:14px;color:rgba(255,255,255,.78)}
+.hero-meta span{padding:10px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.home-feature{position:relative;display:flex;justify-content:center;align-items:center;padding:16px 0}
+.home-feature .art{background:linear-gradient(135deg,#f4ecdf,#d7c4a1) !important;width:min(42vw,540px);max-width:100%;aspect-ratio:1.02;box-shadow:0 35px 80px rgba(0,0,0,.28);border-radius:28px;border:1px solid rgba(255,255,255,.18)}
+.home-feature .art img{filter:saturate(.9) contrast(1.12) brightness(.88)}
+.feature-badge{position:absolute;right:8%;bottom:12%;background:rgba(23,19,16,.82);padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);box-shadow:0 16px 30px rgba(0,0,0,.2)}
+.feature-badge strong{display:block;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.feature-badge span{font-size:24px;font-family:var(--serif);color:var(--bg)}
+.home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);max-width:1400px;margin:0 auto;padding:clamp(24px,4vw,48px) var(--m) 0}
+.home-item{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:510px;padding:12px 0;position:relative}
+.home-item .art{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(212,175,119,.15)) !important;width:min(42vw,540px);max-width:100%;aspect-ratio:1.15;border-radius:28px;box-shadow:0 18px 40px rgba(0,0,0,.14);overflow:hidden}
+.home-item .art img{filter:saturate(.82) contrast(1.08) brightness(.92)}
+.home-label{width:min(60%,480px);align-self:flex-start;padding-left:clamp(10px,5vw,80px)}
+.home-label h3{font-size:clamp(34px,4vw,62px);color:var(--bg)}
+.home-label a{display:inline-block;margin-top:8px;font-size:clamp(18px,2vw,28px);text-decoration:none;font-weight:500;color:var(--bg)}
+.home-label a:hover{color:var(--gold)}
+@media(max-width:800px){.home-hero,.home-grid{grid-template-columns:1fr}.home-hero{padding-top:20px}.home-feature .art,.home-item .art{width:100%;max-width:480px}.home-item{min-height:360px}.home-label{padding-left:0;width:100%}}
+@media(prefers-reduced-motion:no-preference){.card .art,.btn,.home-item .art,.home-feature .art{transition:transform .25s}.card:hover .art,.home-item:hover .art,.home-feature:hover .art{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">Free delivery in Nigeria on orders above ₦50,000.</div>
+<header>
+<a class="logo" href="#home" aria-label="NOMARA home">
+  <span class="logo-mark" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="NOMARA emblem">
+      <defs>
+        <linearGradient id="nomaraGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f6e7ba"/>
+          <stop offset="24%" stop-color="#d9b36d"/>
+          <stop offset="48%" stop-color="#c99b49"/>
+          <stop offset="72%" stop-color="#f5d790"/>
+          <stop offset="100%" stop-color="#b77b2f"/>
+        </linearGradient>
+      </defs>
+      <path d="M26 116 L58 54 L86 102 L112 58 L148 116" fill="none" stroke="url(#nomaraGold)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M30 118 C56 150, 84 170, 100 170 C126 170, 150 143, 170 118" fill="none" stroke="url(#nomaraGold)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M18 31 L18 18 M18 18 L31 18 M18 18 L6 6 M18 18 L30 6" stroke="url(#nomaraGold)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="128" cy="88" r="8.5" fill="#f6f3ef" stroke="url(#nomaraGold)" stroke-width="3"/>
+      <path d="M128 74 L131 84 L141 87 L131 90 L128 100 L125 90 L115 87 L125 84 Z" fill="url(#nomaraGold)"/>
+    </svg>
+  </span>
+  <span class="logo-word">NOMARA</span>
+</a>
+<nav id="nav" aria-label="Main">
+  <a href="#home">Home</a>
+  <a href="#shop">Shop</a>
+  <a href="#necklaces">Necklaces</a>
+  <a href="#earrings">Earrings</a>
+  <a href="#rings">Rings</a>
+  <a href="#hair-clips">Hair Accessories</a>
+  <a href="#bracelets">Bracelets</a>
+  <a href="#anklets">Anklets</a>
+  <a href="#about">About Us</a>
+  <a href="#contact">Contact</a>
+</nav>
+<div class="tools">
+  <button class="icon-btn" aria-label="Search" title="Search" onclick="location.hash='#shop';"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="5"></circle><path d="M16 16L21 21"></path></svg></button>
+  <button class="icon-btn heart" aria-label="Wishlist" title="Wishlist" id="wl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.35-9.5-8.38C1.24 9.76 3.06 5.5 7.3 5.5c2.02 0 3.28 1.05 4.1 2.14A5.2 5.2 0 0 1 15.7 5.5c4.24 0 6.06 4.26 4.8 6.62C19.5 16.15 12 20.5 12 20.5Z"></path></svg></button>
+  <a href="#cart" id="bag" aria-label="Shopping bag, 0 items" title="Shopping bag">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5h11l1 11h-13l1-11Z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg>
+    <span id="bag-count" aria-hidden="true">0</span>
+  </a>
+  <a href="#login" id="accountBtn" class="account-btn" aria-label="Account">Account</a>
+</div>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false">Menu</button>
+</header>
+
+<main id="app"></main>
+
+<footer>
+<div class="fcols">
+  <div>
+    <div class="logo-word" style="color:var(--gold); margin-bottom:12px;">NOMARA</div>
+    <p>Adorn Your Essence.</p>
+    <form class="nl" onsubmit="return sub(event)">
+      <input type="email" required placeholder="Email address" aria-label="Email">
+      <button class="btn">Subscribe</button>
+    </form>
+  </div>
+  <div>
+    <b>Shop</b>
+    <a href="#necklaces">Necklaces</a>
+    <a href="#earrings">Earrings</a>
+    <a href="#rings">Rings</a>
+    <a href="#bracelets">Bracelets</a>
+    <a href="#anklets">Anklets</a>
+    <a href="#hair-clips">Hair clips</a>
+  </div>
+  <div>
+    <b>Support</b>
+    <a href="#contact">Contact &amp; FAQ</a>
+    <a href="#about">About us</a>
+    <a href="#cart">Your bag</a>
+  </div>
+  <div>
+    <b>Contact</b>
+    <a href="https://wa.me/2348083173307" target="_blank" rel="noopener">WhatsApp: +234 808 317 3307</a>
+    <a href="https://instagram.com/nomara.ng" target="_blank" rel="noopener">Instagram: @nomara.ng</a>
+    <a href="mailto:support@nomara.ng">support@nomara.ng</a>
+    <span>Paystack · Flutterwave · Bank transfer</span>
+  </div>
+</div>
+<div class="big" aria-hidden="true">NOMARA</div>
+<small>© 2026 NOMARA. All rights reserved.</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+
+<script>
+// Bulletproof Storage with Memory Fallback for strict browser / file:/// environments
+const memStorage = {};
+const safeStore = {
+  getItem(k) {
+    try { return window.localStorage ? window.localStorage.getItem(k) : memStorage[k]; }
+    catch (e) { return memStorage[k] || null; }
+  },
+  setItem(k, v) {
+    try { if (window.localStorage) window.localStorage.setItem(k, String(v)); } catch (e) {}
+    memStorage[k] = String(v);
+  },
+  removeItem(k) {
+    try { if (window.localStorage) window.localStorage.removeItem(k); } catch (e) {}
+    delete memStorage[k];
+  }
+};
+
+const memSession = {};
+const safeSession = {
+  getItem(k) {
+    try { return window.sessionStorage ? window.sessionStorage.getItem(k) : memSession[k]; }
+    catch (e) { return memSession[k] || null; }
+  },
+  setItem(k, v) {
+    try { if (window.sessionStorage) window.sessionStorage.setItem(k, String(v)); } catch (e) {}
+    memSession[k] = String(v);
+  }
+};
+
+// Supabase Configuration
+const SUPABASE_CFG = window.NOMARA_SUPABASE || {};
+const supabase = SUPABASE_CFG.client;
+
+const CATS = {
+  necklaces: 'Necklaces',
+  earrings: 'Earrings',
+  rings: 'Rings',
+  'hair-clips': 'Hair Clips',
+  anklets: 'Anklets',
+  bracelets: 'Bracelets'
+};
+
+const IMG = {
+  necklaces: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=900&q=80',
+  earrings: 'https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=900&q=80',
+  rings: 'https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=900&q=80',
+  bracelets: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=900&q=80',
+  anklets: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=900&q=80',
+  'hair-clips': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80'
+};
+
+const categoryProductNames = {
+  necklaces: ['Aurelia Gold Pendant','Opale Layered Necklace','Celeste Pearl Strand','Luna Fine Chain','Serena Diamond Pendant','Soleil Charm Necklace','Amara Gold Collar','Elara Station Necklace','Nora Pearl Lariat','Eden Rope Chain','Iris Crystal Pendant','Aria Tennis Necklace','Maya Coin Necklace','Zuri Crescent Pendant','Luxe Letter Necklace'],
+  earrings: ['Celeste Pearl Earrings','Soleil Hoop Earrings','Aurelia Drop Earrings','Solstice Stud Earrings','Mira Crystal Hoops','Zara Pearl Huggies','Iris Gold Studs','Amara Chandeliers','Luna Teardrop Earrings','Nyla Statement Hoops','Eden Pearl Drops','Aria Ribbon Earrings','Maya Sculptural Hoops','Zuri Star Studs','Elara Gem Earrings'],
+  rings: ['Solstice Gold Ring','Aurelia Signet Ring','Celeste Pearl Ring','Nora Diamond Band','Amara Sculpted Band','Iris Crystal Ring','Maya Stacking Ring','Zuri Dome Ring','Luna Emerald Ring','Eden Twist Ring','Elara Eternity Band','Serena Signet Ring','Mira Gemstone Ring','Zara Pearl Band','Aria Halo Ring'],
+  bracelets: ['Élan Crystal Bracelet','Amara Gold Cuff','Celeste Pearl Bracelet','Nora Tennis Bracelet','Solstice Chain Bracelet','Iris Charm Bracelet','Zuri Bangle','Luna Gem Bracelet','Maya Rope Bracelet','Eden Beaded Bracelet','Serena Link Bracelet','Aurelia Heart Bracelet','Mira Crystal Cuff','Zara Pearl Strand','Elara Fine Chain Bracelet'],
+  anklets: ['Marée Gold Anklet','Soleil Chain Anklet','Celeste Pearl Anklet','Amara Coin Anklet','Luna Crystal Anklet','Zuri Rope Anklet','Nora Fine Chain','Iris Charm Anklet','Maya Beaded Anklet','Eden Heart Anklet','Serena Slider Anklet','Aurelia Star Anklet','Mira Gem Anklet','Zara Shell Anklet','Elara Bar Anklet'],
+  'hair-clips': ['Lune Pearl Hair Clip','Soleil Gold Barrette','Celeste Crystal Clip','Amara Pearl Claw','Iris Bow Clip','Zuri Statement Clip','Luna Side Clip','Nora Pearl Pin','Maya Gold Barrette','Eden Gem Clip','Serena Side Comb','Aurelia Floral Clip','Mira Crystal Pin','Zara Chain Barrette','Elara Pearl Comb']
+};
+
+const initialCatalog = Object.entries(categoryProductNames).flatMap(([category, names], categoryIndex) =>
+  names.map((name, index) => ({
+    id: `p${categoryIndex * 15 + index + 1}`,
+    n: name,
+    c: category,
+    p: 18500 + ((categoryIndex * 7 + index * 3) % 12) * 3500,
+    r: 4.5 + ((index % 5) * 0.1),
+    new: index < 4 ? 1 : 0,
+    best: index % 5 === 0 ? 1 : 0,
+    img: `${IMG[category]}&product=${index + 1}`,
+    stock: 12 + ((index * 7) % 48)
+  }))
+);
+
+const ADMIN_DATA_KEY = 'nomaraAdminDataV2';
+function getAdminData() {
+  try {
+    const raw = safeStore.getItem(ADMIN_DATA_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.products) && parsed.products.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return {
+    products: initialCatalog,
+    orders: [],
+    customers: [],
+    reviews: [],
+    coupons: [],
+    deliverySettings: {
+      methods: [
+        { name: 'Standard', price: 3500, days: '3-5 business days' },
+        { name: 'Express', price: 7500, days: '1-2 business days' },
+        { name: 'Same day', price: 12000, days: 'Same day in Lagos' }
+      ],
+      freeThreshold: 50000
+    }
+  };
+}
+
+function getProducts() {
+  const data = getAdminData();
+  if (data && Array.isArray(data.products) && data.products.length) {
+    return data.products.map(p => ({
+      id: p.id,
+      n: p.name || p.n,
+      c: (p.category ? String(p.category).toLowerCase().replace(/[\s_]+/g, '-') : p.c) || 'necklaces',
+      p: Number(p.price || p.p || 0),
+      r: Number(p.rating || p.r || 4.8),
+      new: p.new ? 1 : 0,
+      best: p.best ? 1 : 0,
+      img: p.image || p.img || IMG[p.c] || IMG.necklaces
+    }));
+  }
+  return initialCatalog;
+}
+
+let P = getProducts();
+const COL = { Gold: '#D4AF77', 'Rose gold': '#C99A8A', Silver: '#BFBFBF' };
+const N = v => '₦' + Number(v || 0).toLocaleString('en-NG');
+const g = '#D4AF77', b = '#392B25', iv = '#FFFDF8';
+
+function art(c, col = g) {
+  const imgSrc = IMG[c] || (P.find(x => x.c === c)?.img);
+  if (imgSrc) {
+    return `<div class="art" role="img" aria-label="${CATS[c] || 'Jewelry'}"><img src="${imgSrc}" alt="${CATS[c] || 'Jewelry'}" loading="lazy"></div>`;
+  }
+  const s = {
+    necklaces: `<path d="M30 40 Q100 190 170 40" fill="none" stroke="${col}" stroke-width="4"/><circle cx="100" cy="132" r="14" fill="${col}"/><circle cx="100" cy="132" r="5" fill="${iv}"/>`,
+    earrings: `<g fill="${col}"><circle cx="70" cy="60" r="7"/><circle cx="130" cy="60" r="7"/></g><g stroke="${col}" stroke-width="4"><path d="M70 67v40M130 67v40"/></g><g fill="${iv}" stroke="${col}" stroke-width="3"><circle cx="70" cy="125" r="18"/><circle cx="130" cy="125" r="18"/></g>`,
+    rings: `<ellipse cx="100" cy="125" rx="46" ry="42" fill="none" stroke="${col}" stroke-width="10"/><polygon points="100,52 122,76 100,98 78,76" fill="${iv}" stroke="${col}" stroke-width="4"/>`,
+    bracelets: `<ellipse cx="100" cy="100" rx="62" ry="50" fill="none" stroke="${col}" stroke-width="12"/><g fill="${iv}" stroke="${col}" stroke-width="3"><circle cx="100" cy="50" r="9"/><circle cx="40" cy="100" r="9"/><circle cx="160" cy="100" r="9"/></g>`,
+    anklets: `<path d="M30 100 Q100 170 170 100" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" style="stroke-width:7"/><circle cx="100" cy="148" r="9" fill="${col}"/>`,
+    'hair-clips': `<rect x="40" y="82" width="120" height="36" rx="6" fill="${col}"/><g fill="${iv}"><circle cx="70" cy="100" r="9"/><circle cx="100" cy="100" r="9"/><circle cx="130" cy="100" r="9"/></g>`
+  }[c];
+  return `<div class="art" role="img" aria-label="${CATS[c] || 'Jewelry'} illustration"><svg viewBox="0 0 200 200" aria-hidden="true">${s || ''}</svg></div>`;
+}
+
+const stars = r => `<span class="stars" aria-label="${r} out of 5">★★★★★</span> ${r}`;
+const WISHLIST_KEY = 'nomaraWishlist';
+let wishlist = [];
+try { wishlist = JSON.parse(safeStore.getItem(WISHLIST_KEY) || '[]'); } catch (e) {}
+const saveWishlist = () => { safeStore.setItem(WISHLIST_KEY, JSON.stringify(wishlist)); updateWishlistButton(); };
+const isWishlisted = id => wishlist.includes(id);
+
+function toggleWishlist(id) {
+  const i = wishlist.indexOf(id);
+  if (i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
+  saveWishlist();
+  if (location.hash === '#wishlist') wishlistView(); else route();
+}
+
+function updateWishlistButton() {
+  const btn = document.getElementById('wl');
+  if (!btn) return;
+  btn.classList.toggle('active', wishlist.length > 0);
+  btn.setAttribute('aria-label', wishlist.length ? `Wishlist (${wishlist.length})` : 'Wishlist');
+  btn.title = wishlist.length ? `Wishlist (${wishlist.length})` : 'Wishlist';
+}
+
+function wishlistView() {
+  const items = wishlist.map(id => pr(id)).filter(Boolean);
+  A.innerHTML = `<section class="field" style="padding-top:64px;padding-bottom:36px"><h1 style="font-size:clamp(48px,7vw,96px)">Your wishlist</h1>${items.length ? `<p style="font-size:19px;margin-top:18px">${items.length} saved pieces waiting for you.</p>` : `<p style="font-size:19px;margin-top:18px">No items saved yet. Start curating your favourites.</p>`}</section>${items.length ? `<section><div class="grid">${items.map(card).join('')}</div></section>` : `<section class="field"><a class="btn" href="#shop">DISCOVER PIECES</a></section>`}`;
+}
+
+function card(p) {
+  const saved = isWishlisted(p.id);
+  const prodImg = p.img || IMG[p.c] || IMG.necklaces;
+  return `<article class="card"><div class="inner"><button class="wish-btn ${saved ? 'active' : ''}" type="button" aria-label="${saved ? 'Remove from wishlist' : 'Add to wishlist'}" data-wish="${p.id}" onclick="event.stopPropagation();toggleWishlist('${p.id}');"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.35-9.5-8.38C1.24 9.76 3.06 5.5 7.3 5.5c2.02 0 3.28 1.05 4.1 2.14A5.2 5.2 0 0 1 15.7 5.5c4.24 0 6.06 4.26 4.8 6.62C19.5 16.15 12 20.5 12 20.5Z"></path></svg></button><a href="#${p.id}"><div class="art" role="img" aria-label="${p.n}"><img src="${prodImg}" alt="${p.n}" loading="lazy"></div>${p.new ? '<span class="badge">New arrival</span>' : ''}<h3>${p.n}</h3></a></div><div class="row"><span>${N(p.p)}</span><span>${stars(p.r)}</span></div><button class="mini" onclick="add('${p.id}')">Quick add</button></article>`;
+}
+
+let cart = [];
+try { cart = JSON.parse(safeSession.getItem('nm') || '[]'); } catch (e) {}
+const save = () => { try { safeSession.setItem('nm', JSON.stringify(cart)); } catch (e) {} bag(); };
+const bag = () => {
+  const bagEl = document.getElementById('bag');
+  const countEl = document.getElementById('bag-count');
+  const count = cart.reduce((a, i) => a + i.q, 0);
+  if (countEl) countEl.textContent = count > 99 ? '99+' : String(count);
+  if (bagEl) bagEl.setAttribute('aria-label', 'Shopping bag, ' + count + (count === 1 ? ' item' : ' items'));
+};
+
+function add(id, q = 1, col = 'Gold') {
+  const k = cart.find(i => i.id === id && i.col === col);
+  k ? k.q += q : cart.push({ id, q, col });
+  save();
+  const bar = document.getElementById('bar');
+  if (bar) {
+    bar.textContent = 'Added to your bag. View bag →';
+    bar.onclick = () => location.hash = 'cart';
+  }
+}
+
+const pr = id => P.find(x => x.id === id) || initialCatalog.find(x => x.id === id);
+const nav = document.getElementById('nav'), bg = document.getElementById('bg');
+if (bg && nav) {
+  bg.onclick = () => {
+    const o = nav.classList.toggle('open');
+    bg.setAttribute('aria-expanded', o);
+  };
+}
+const wlBtn = document.getElementById('wl');
+if (wlBtn) wlBtn.onclick = () => { location.hash = '#wishlist'; };
+
+function sub(e) {
+  e.preventDefault();
+  e.target.innerHTML = '<span class="ok">Thank you. You are on the list.</span>';
+  return false;
+}
+
+const A = document.getElementById('app');
+const ACCOUNTS_KEY = 'nomaraAccounts';
+const CURRENT_USER_KEY = 'nomaraCurrentUser';
+const CUSTOMER_ORDERS_KEY = 'nomaraCustomerOrders';
+
+function getAccounts() { try { return JSON.parse(safeStore.getItem(ACCOUNTS_KEY) || '[]'); } catch (e) { return []; } }
+function saveAccounts(accounts) { safeStore.setItem(ACCOUNTS_KEY, JSON.stringify(accounts)); }
+function getCurrentUser() { try { return JSON.parse(safeStore.getItem(CURRENT_USER_KEY) || 'null'); } catch (e) { return null; } }
+function setCurrentUser(user) { safeStore.setItem(CURRENT_USER_KEY, JSON.stringify(user)); updateAccountButton(); }
+function clearCurrentUser() { safeStore.removeItem(CURRENT_USER_KEY); updateAccountButton(); }
+
+function updateAccountButton() {
+  const btn = document.getElementById('accountBtn');
+  const u = getCurrentUser();
+  if (!btn) return;
+  if (u) {
+    const name = (u.name || '').trim();
+    btn.textContent = name ? `Hi, ${name.split(' ')[0]}` : 'Account';
+    btn.href = '#account';
+  } else {
+    btn.textContent = 'Account';
+    btn.href = '#login';
+  }
+}
+
+function showStatus(node, text, type) {
+  if (!node) return;
+  node.textContent = text;
+  node.className = 'auth-message ' + (type || '');
+}
+
+function loginPage() {
+  const user = getCurrentUser();
+  if (user) return accountPage();
+  A.innerHTML = `<section class="auth-shell"><div class="auth-card"><h1>Welcome back</h1><p>Sign in to manage your wishlist, orders and saved details.</p><form id="loginForm"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="btn" type="submit">LOG IN</button><p class="auth-message" id="loginStatus" aria-live="polite"></p></form><p class="auth-switch">New to NOMARA? <a href="#signup">Create an account</a></p></div></section>`;
+  const form = A.querySelector('#loginForm');
+  const status = A.querySelector('#loginStatus');
+  form.onsubmit = e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    const password = form.password.value.trim();
+    const accounts = getAccounts();
+    const account = accounts.find(a => a.email.toLowerCase() === email.toLowerCase() && a.password === password);
+    if (!account) { showStatus(status, 'Incorrect email or password.', 'error'); return; }
+    setCurrentUser({ name: account.name, email: account.email });
+    location.hash = 'account';
+  };
+}
+
+function signupPage() {
+  const user = getCurrentUser();
+  if (user) return accountPage();
+  A.innerHTML = `<section class="auth-shell"><div class="auth-card"><h1>Create your account</h1><p>Join NOMARA for early access to drops, gifting notes and exclusive offers.</p><form id="signupForm"><label>First name<input type="text" name="first" required></label><label>Last name<input type="text" name="last" required></label><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="6" required></label><label>Confirm password<input type="password" name="confirm" minlength="6" required></label><button class="btn" type="submit">CREATE ACCOUNT</button><p class="auth-message" id="signupStatus" aria-live="polite"></p></form><p class="auth-switch">Already have an account? <a href="#login">Log in</a></p></div></section>`;
+  const form = A.querySelector('#signupForm');
+  const status = A.querySelector('#signupStatus');
+  form.onsubmit = e => {
+    e.preventDefault();
+    const first = form.first.value.trim();
+    const last = form.last.value.trim();
+    const email = form.email.value.trim();
+    const password = form.password.value.trim();
+    const confirm = form.confirm.value.trim();
+    if (password.length < 6) { showStatus(status, 'Password must be at least 6 characters.', 'error'); return; }
+    if (password !== confirm) { showStatus(status, 'Passwords do not match.', 'error'); return; }
+    const accounts = getAccounts();
+    if (accounts.some(a => a.email.toLowerCase() === email.toLowerCase())) {
+      showStatus(status, 'An account with this email already exists.', 'error');
+      return;
+    }
+    const account = { name: `${first} ${last}`.trim(), email, password };
+    accounts.push(account);
+    saveAccounts(accounts);
+    setCurrentUser({ name: account.name, email: account.email });
+    location.hash = 'account';
+  };
+}
+
+function accountPage() {
+  const user = getCurrentUser();
+  if (!user) return loginPage();
+  const orders = JSON.parse(safeStore.getItem(CUSTOMER_ORDERS_KEY) || '[]');
+  const ordersHtml = orders.length
+    ? orders.map(o => `<div style="padding:14px;border:1px solid rgba(57,43,37,.12);border-radius:14px;margin-top:10px;background:rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;"><div><strong>${o.id}</strong> · <small>${o.date || 'Recent'}</small><br><span style="font-size:13px;opacity:.8">${o.items} items · Status: ${o.status || 'Paid'}</span></div><strong>${N(o.total)}</strong></div>`).join('')
+    : '<p style="margin-top:8px;opacity:.8;">No previous orders yet.</p>';
+
+  const isAdmin = user.email && (SUPABASE_CFG.adminEmails || ['admin@nomara.ng']).map(e => e.toLowerCase()).includes(user.email.toLowerCase());
+  const adminBtn = isAdmin ? '<a class="btn" href="admin.html" style="background:var(--gold);color:#171717;">Admin Dashboard ↗</a>' : '';
+
+  A.innerHTML = `<section class="auth-shell"><div class="auth-card" style="width:min(100%,680px);"><h1>My account</h1><p>Welcome back, ${user.name || 'there'}.</p><div class="account-panel"><div class="account-box"><strong>Account details</strong><div>Email: ${user.email}</div></div><div class="account-box"><strong>Order History</strong>${ordersHtml}</div><div class="account-box"><strong>Quick actions</strong><div class="auth-actions"><a class="btn" href="#shop">Continue shopping</a>${adminBtn}<button class="btn alt" type="button" id="logoutBtn">LOG OUT</button></div></div></div></div></section>`;
+  const logout = A.querySelector('#logoutBtn');
+  if (logout) logout.onclick = () => { clearCurrentUser(); location.hash = 'login'; };
+}
+
+const heads = (t, l) => `<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><h2>${t}</h2>${l || ''}</div>`;
+
+function home() {
+  const nw = P.filter(x => x.new), bs = P.filter(x => x.best).slice(0, 4);
+  return `
+<section class="home-shell">
+  <div class="home-hero">
+    <div class="home-hero-copy">
+      <span class="eyebrow">Jewelry for every chapter</span>
+      <h1>Adorn Your Essence.</h1>
+      <p>Curated gold, pearl, and gemstone pieces designed to feel personal, elevated, and effortlessly yours.</p>
+      <div class="hero-acts">
+        <a class="btn" href="#shop">Shop bestsellers</a>
+        <a class="btn alt" href="#about">Our story</a>
+      </div>
+      <div class="hero-meta">
+        <span>Free delivery in Nigeria</span>
+        <span>Luxury gift-ready packaging</span>
+      </div>
+    </div>
+    <div class="home-feature">
+      ${art('necklaces')}
+      <div class="feature-badge">
+        <strong>Featured</strong>
+        <span>Aurelia</span>
+      </div>
+    </div>
+  </div>
+  <div class="home-grid">
+    <div class="home-item"><div class="home-art">${art('necklaces')}</div><div class="home-label"><h3>Necklaces</h3><a href="#necklaces">Explore</a></div></div>
+    <div class="home-item"><div class="home-art">${art('earrings')}</div><div class="home-label"><h3>Earrings</h3><a href="#earrings">Explore</a></div></div>
+  </div>
+</section>
+<section class="field">${heads('Shop by category')}<div class="cats">${Object.keys(CATS).map(k => `<a href="#${k}">${art(k)}<span>${CATS[k]}</span><u>Explore</u></a>`).join('')}</div></section>
+<section>${heads('New arrivals', '<a class="lnk" href="#shop">View all</a>')}<div class="grid">${nw.map(card).join('')}</div></section>
+<section class="field">${heads('Best sellers')}<div class="grid">${bs.map(card).join('')}</div></section>
+<section class="two"><div><h2>More Than Jewelry. A Reflection of You.</h2><p>At NOMARA, we believe true beauty lies in individuality. Our collections are thoughtfully curated to celebrate your personal style, elevate everyday moments, and make every occasion unforgettable.</p><a class="btn alt" href="#about">DISCOVER OUR STORY</a></div>${art('bracelets')}</section>
+<section class="field"><h2>Elegance Lives in the Details.</h2><div class="grid" style="grid-template-columns:repeat(3,1fr)">${['rings', 'earrings', 'hair-clips'].map(art).join('')}</div></section>
+<section>${heads('Loved by our customers')}<div class="quotes field" style="background:none"><blockquote class="field"><span class="stars">★★★★★</span><p>“The Aurelia pendant is exactly the kind of piece I wanted—elegant, soft, and always gets compliments.”</p><b>Tosin A.</b><br><small>Aurelia Gold Pendant Necklace</small></blockquote><blockquote class="field"><span class="stars">★★★★★</span><p>“The packaging felt premium and delivery to Lagos was smooth and surprisingly fast.”</p><b>Amaka E.</b><br><small>Celeste Pearl Earrings</small></blockquote><blockquote class="field"><span class="stars">★★★★★</span><p>“It feels light, polished, and beautiful enough to wear every day without effort.”</p><b>Ruth O.</b><br><small>Élan Crystal Bracelet</small></blockquote></div></section>
+<section class="field"><h2>Stay in the World of NOMARA.</h2><p style="font-size:19px;max-width:52ch">Be the first to discover new arrivals, exclusive collections, and special offers.</p><form class="nl" onsubmit="return sub(event)"><input type="email" required placeholder="Email address" aria-label="Email address"><button class="btn">Subscribe</button></form></section>`;
+}
+
+let S = { cat: 'all', sort: 'feat', f: '' };
+
+function shop(cat) {
+  S.cat = cat || 'all';
+  const t = cat ? (CATS[cat] || cat) : 'Shop all';
+  let l = P.filter(x => S.cat === 'all' || x.c === S.cat);
+  if (S.f === 'new') l = l.filter(x => x.new);
+  if (S.f === 'best') l = l.filter(x => x.best);
+  l = [...l];
+  ({
+    new: () => l.sort((a, b) => b.new - a.new),
+    lo: () => l.sort((a, b) => a.p - b.p),
+    hi: () => l.sort((a, b) => b.p - a.p),
+    best: () => l.sort((a, b) => (b.best - a.best) || (b.r - a.r))
+  })[S.sort]?.();
+
+  A.innerHTML = `<section class="field" style="border-radius:28px;padding-top:64px;padding-bottom:52px"><h1 style="font-size:clamp(48px,8vw,110px)">${t}</h1><p style="max-width:52ch;font-size:19px;margin-top:20px">${cat ? 'Pieces chosen to sit beautifully with the rest of your collection.' : 'Timeless pieces, effortless elegance. Browse every NOMARA design.'}</p></section>
+<section><div class="tools-row"><b>${l.length} pieces</b>${['all', ...Object.keys(CATS)].map(k => `<button class="chip" aria-pressed="${S.cat === k}" onclick="location.hash='${k === 'all' ? 'shop' : k}'">${k === 'all' ? 'All' : CATS[k]}</button>`).join('')}<button class="chip" aria-pressed="${S.f === 'new'}" onclick="S.f=S.f==='new'?'':'new';route()">New arrivals</button><button class="chip" aria-pressed="${S.f === 'best'}" onclick="S.f=S.f==='best'?'':'best';route()">Best sellers</button><label style="margin-left:auto">Sort <select style="width:auto;border-radius:999px;padding:10px 14px;" onchange="S.sort=this.value;route()">${[['feat', 'Featured'], ['new', 'Newest'], ['lo', 'Price: Low to High'], ['hi', 'Price: High to Low'], ['best', 'Best Selling']].map(o => `<option value="${o[0]}"${S.sort === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label></div><div class="grid" style="margin-top:28px">${l.map(card).join('')}</div></section>`;
+}
+
+function prod(id) {
+  const p = pr(id);
+  if (!p) { shop(); return; }
+  let col = 'Gold', q = 1;
+  const draw = () => {
+    const prodImg = p.img || IMG[p.c] || IMG.necklaces;
+    A.innerHTML = `<section><div class="pd"><div><div class="art" role="img" aria-label="${p.n}"><img src="${prodImg}" alt="${p.n}"></div><div class="thumbs">${[0, 1, 2, 3].map(() => `<div class="art"><img src="${prodImg}" alt="Thumbnail"></div>`).join('')}</div></div><div class="prod-copy"><h1 style="font-size:clamp(40px,5vw,72px)">${p.n}</h1><p style="font-size:24px;margin:16px 0">${N(p.p)} · ${stars(p.r)}</p><p>A refined, everyday piece in 18k gold-plated stainless steel, designed to be worn alone or layered.</p><b>Colour: ${col}</b><div class="sw">${Object.keys(COL).map(k => `<button aria-label="${k}" aria-pressed="${k === col}" style="background:${COL[k]}" data-c="${k}"></button>`).join('')}</div><div class="qty"><button aria-label="Decrease" id="m">−</button><b>${q}</b><button aria-label="Increase" id="pl">+</button></div><div style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap"><button class="btn" id="ab">ADD TO BAG</button><button class="btn alt" id="bn">BUY NOW</button></div><div class="note"><b>Materials and care.</b> Crafted in 18k gold-plated stainless steel with a smooth finish designed for daily wear. Avoid water, perfume, and harsh chemicals.<br><b>Shipping and returns.</b> Delivery across Nigeria within 3–5 business days. Returns accepted within 7 days of delivery for unworn items.</div></div></div></section>
+<section class="field">${heads('You may also like')}<div class="grid">${P.filter(x => x.id !== id).slice(0, 4).map(card).join('')}</div></section><div class="stick"><button class="btn" id="sb">ADD TO BAG · ${N(p.p * q)}</button></div>`;
+    A.querySelectorAll('[data-c]').forEach(e => e.onclick = () => { col = e.dataset.c; draw(); });
+    A.querySelector('#m').onclick = () => { q = Math.max(1, q - 1); draw(); };
+    A.querySelector('#pl').onclick = () => { q++; draw(); };
+    const a = () => { add(id, q, col); };
+    A.querySelector('#ab').onclick = a;
+    A.querySelector('#sb').onclick = a;
+    A.querySelector('#bn').onclick = () => { a(); location.hash = 'checkout'; };
+  };
+  draw();
+}
+
+const tot = () => cart.reduce((a, i) => a + (pr(i.id)?.p || 0) * i.q, 0);
+
+function getDeliverySettings() {
+  const data = getAdminData();
+  const configured = data.deliverySettings;
+  if (!configured || !Array.isArray(configured.methods) || configured.methods.length !== 3) {
+    return {
+      methods: [
+        { name: 'Standard', price: 3500, days: '3-5 business days' },
+        { name: 'Express', price: 7500, days: '1-2 business days' },
+        { name: 'Same day', price: 12000, days: 'Same day in Lagos' }
+      ],
+      freeThreshold: 50000
+    };
+  }
+  return configured;
+}
+
+function getDeliveryCost(method) {
+  const settings = getDeliverySettings();
+  if (tot() >= Number(settings.freeThreshold || 0)) return 0;
+  const selected = settings.methods.find(item => item.name === method);
+  return selected ? Number(selected.price || 0) : Number(settings.methods[0]?.price || 0);
+}
+
+function cartV() {
+  if (!cart.length) {
+    A.innerHTML = `<section class="field" style="text-align:center"><h1 style="font-size:clamp(48px,7vw,96px)">Your bag is empty.</h1><p style="font-size:19px;margin:24px 0 32px">Find a piece that feels like you.</p><a class="btn" href="#shop">CONTINUE SHOPPING</a></section>`;
+    return;
+  }
+  const settings = getDeliverySettings();
+  const defaultCost = getDeliveryCost(settings.methods[0]?.name);
+  A.innerHTML = `<section><h1 style="font-size:clamp(48px,7vw,96px)">Your bag</h1><div class="lay" style="margin-top:32px"><div>${cart.map((i, x) => {
+    const p = pr(i.id) || { n: 'Piece', p: 0, c: 'necklaces', img: IMG.necklaces };
+    return `<div class="ci"><div class="art"><img src="${p.img || IMG[p.c]}" alt="${p.n}"></div><div><h3>${p.n}</h3><small>${i.col}</small><br>${N(p.p)}<div class="qty" style="margin-top:8px"><button aria-label="Decrease" data-q="${x}:-1">−</button><b>${i.q}</b><button aria-label="Increase" data-q="${x}:1">+</button></div></div><button class="lnk" style="background:none;border:0;cursor:pointer" data-r="${x}">Remove</button></div>`;
+  }).join('')}</div><div class="sum"><h3>Summary</h3><p><span>Subtotal</span><span>${N(tot())}</span></p><p><span>Shipping estimate</span><span>${defaultCost === 0 ? 'FREE' : N(defaultCost)}</span></p><p><b>Total</b><b>${N(tot() + defaultCost)}</b></p><a class="btn" href="#checkout">PROCEED TO CHECKOUT</a><p style="justify-content:center"><a class="lnk" href="#shop">Continue shopping</a></p></div></div></section>`;
+  A.querySelectorAll('[data-q]').forEach(e => e.onclick = () => {
+    const [x, d] = e.dataset.q.split(':');
+    cart[x].q = Math.max(1, cart[x].q + +d);
+    save();
+    cartV();
+  });
+  A.querySelectorAll('[data-r]').forEach(e => e.onclick = () => {
+    cart.splice(e.dataset.r, 1);
+    save();
+    cartV();
+  });
+}
+
+function checkout() {
+  if (!cart.length) { cartV(); return; }
+  const inp = (n, l, t = 'text', v = '') => `<label>${l}<input name="${n}" type="${t}" value="${v}" required></label>`;
+  const u = getCurrentUser() || {};
+  const delivery = getDeliverySettings();
+  let selectedDelivery = delivery.methods[0];
+  let shippingCost = getDeliveryCost(selectedDelivery.name);
+  const deliveryOptions = delivery.methods.map((method, index) => {
+    const cost = getDeliveryCost(method.name);
+    return `<label class="opt"><input type="radio" name="d" value="${method.name}" ${index === 0 ? 'checked' : ''}> ${method.name} delivery · ${method.days} · ${cost === 0 ? 'FREE' : N(cost)}</label>`;
+  }).join('');
+  A.innerHTML = `<section><h1 style="font-size:clamp(48px,7vw,96px)">Checkout</h1><form id="orderForm" class="lay" style="margin-top:32px"><div><fieldset><legend>Customer information</legend>${inp('n', 'Full name', 'text', u.name || '')}${inp('e', 'Email', 'email', u.email || '')}${inp('t', 'Phone number', 'tel')}</fieldset><fieldset><legend>Delivery</legend><label>Country<input value="Nigeria" required></label>${inp('s', 'State', 'text', 'Lagos')}${inp('c', 'City', 'text', 'Lagos')}${inp('a', 'Address')}${inp('z', 'Postal code', 'text', '100001')}</fieldset><fieldset><legend>Delivery method</legend>${deliveryOptions}</fieldset><fieldset><legend>Payment method</legend><label class="opt"><input type="radio" name="pm" value="Paystack" checked> Paystack</label><label class="opt"><input type="radio" name="pm" value="Flutterwave"> Flutterwave</label><label class="opt"><input type="radio" name="pm" value="Bank Transfer"> Bank transfer</label></fieldset></div><div class="sum"><h3>Order summary</h3>${cart.map(i => {
+    const p = pr(i.id) || { n: 'Piece', p: 0 };
+    return `<p><span>${p.n} × ${i.q} (${i.col})</span><span>${N(p.p * i.q)}</span></p>`;
+  }).join('')}<p><span>Subtotal</span><span>${N(tot())}</span></p><p><span>Delivery</span><span id="deliveryCost">${shippingCost === 0 ? 'FREE' : N(shippingCost)}</span></p><p><b>Total</b><b id="orderTotal">${N(tot() + shippingCost)}</b></p><button class="btn" type="submit" style="width:100%;margin-top:12px">PLACE ORDER & PAY</button><p class="res note" role="status" style="display:none;"></p></div></form></section>`;
+
+  const orderForm = A.querySelector('#orderForm');
+  if (orderForm) {
+    orderForm.querySelectorAll('[name="d"]').forEach(input => {
+      input.addEventListener('change', () => {
+        selectedDelivery = delivery.methods.find(method => method.name === input.value) || delivery.methods[0];
+        shippingCost = getDeliveryCost(selectedDelivery.name);
+        A.querySelector('#deliveryCost').textContent = shippingCost === 0 ? 'FREE' : N(shippingCost);
+        A.querySelector('#orderTotal').textContent = N(tot() + shippingCost);
+      });
+    });
+    orderForm.onsubmit = e => {
+      e.preventDefault();
+      const orderId = 'N-' + Math.floor(2000 + Math.random() * 7999);
+      const newOrder = {
+        id: orderId,
+        customer: orderForm.n.value,
+        email: orderForm.e.value,
+        phone: orderForm.t.value,
+        city: orderForm.c.value,
+        items: cart.reduce((sum, item) => sum + item.q, 0),
+        total: tot() + shippingCost,
+        deliveryMethod: selectedDelivery.name,
+        deliveryFee: shippingCost,
+        status: 'Paid',
+        product: cart.map(i => (pr(i.id)?.n || 'Piece') + ' (x' + i.q + ')').join(', '),
+        date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+      };
+
+      // 1. Save to customer order history
+      const prevOrders = JSON.parse(safeStore.getItem(CUSTOMER_ORDERS_KEY) || '[]');
+      prevOrders.unshift(newOrder);
+      safeStore.setItem(CUSTOMER_ORDERS_KEY, JSON.stringify(prevOrders));
+
+      // 2. Sync to Admin Data
+      const adminData = getAdminData();
+      if (!Array.isArray(adminData.orders)) adminData.orders = [];
+      adminData.orders.unshift(newOrder);
+      safeStore.setItem(ADMIN_DATA_KEY, JSON.stringify(adminData));
+      if (supabase && SUPABASE_CFG.configured) {
+        supabase.from('admin_state').upsert({ id: 'nomara', payload: adminData }, { onConflict: 'id' }).catch(() => {});
+      }
+
+      // 3. Clear cart & show confirmation
+      cart = [];
+      save();
+      A.innerHTML = `<section class="field" style="text-align:center;padding:80px 24px;"><h1 style="font-size:clamp(42px,6vw,84px);color:var(--ok)">Order Confirmed!</h1><p style="font-size:20px;margin:20px 0;">Thank you, ${newOrder.customer}. Your order <strong>#${orderId}</strong> is received.</p><p style="color:var(--muted)">We have sent confirmation details to ${newOrder.email}.</p><div style="margin-top:32px;"><a class="btn" href="#shop">Continue shopping</a> <a class="btn alt" href="#account">View order history</a></div></section>`;
+    };
+  }
+}
+
+function about() {
+  A.innerHTML = `<section class="field"><h1 style="font-size:clamp(48px,8vw,120px)">THE ART OF ADORNMENT.</h1></section><section class="two"><div><h2>Our philosophy</h2><p>NOMARA was created for those who see beauty in the details. We believe the right piece of jewelry does more than complete an outfit; it tells a story, expresses individuality, and celebrates the person wearing it.</p></div>${art('rings')}</section><section class="field two">${art('necklaces')}<div><h2>Our commitment to quality</h2><p>Every piece is chosen for its finish, comfort and longevity, and packed to be given or kept. Crafted in hypoallergenic, waterproof 18k gold-plated finishes made for effortlessly elevated daily wear.</p><a class="btn" href="#shop">SHOP COLLECTION</a></div></section><section><h2>Adorn Your Essence.</h2></section>`;
+}
+
+function contact() {
+  A.innerHTML = `<section class="two" style="align-items:start"><div><h1 style="font-size:clamp(48px,7vw,96px)">Contact</h1><form style="display:grid;gap:12px;margin-top:28px" onsubmit="event.preventDefault();location.href='mailto:support@nomara.ng?subject='+encodeURIComponent(this.s.value)+'&body='+encodeURIComponent(this.m.value)"><input placeholder="Full name" aria-label="Full name" required><input type="email" placeholder="Email" aria-label="Email" required><input name="s" placeholder="Subject" aria-label="Subject" required><textarea name="m" rows="5" placeholder="Message" aria-label="Message" required></textarea><button class="btn">SEND MESSAGE</button></form><p style="margin-top:20px;">WhatsApp: <a href="https://wa.me/2348083173307" target="_blank" rel="noopener">+234 808 317 3307</a> · Instagram: <a href="https://instagram.com/nomara.ng" target="_blank" rel="noopener">@nomara.ng</a> · <a href="mailto:support@nomara.ng">support@nomara.ng</a></p></div><div><h2>FAQ</h2><details open style="margin-bottom:12px;border:1px solid rgba(57,43,37,.12);padding:14px;border-radius:12px;"><summary style="font-weight:700;cursor:pointer;">How long does delivery take?</summary><p style="margin:8px 0 0;color:var(--muted)">Standard delivery is typically 3–5 business days across Nigeria; express shipping is available in selected cities.</p></details><details style="margin-bottom:12px;border:1px solid rgba(57,43,37,.12);padding:14px;border-radius:12px;"><summary style="font-weight:700;cursor:pointer;">Can I return an item?</summary><p style="margin:8px 0 0;color:var(--muted)">Yes, unworn items can be returned within 7 days for a full refund or exchange.</p></details><details style="border:1px solid rgba(57,43,37,.12);padding:14px;border-radius:12px;"><summary style="font-weight:700;cursor:pointer;">Which payments do you accept?</summary><p style="margin:8px 0 0;color:var(--muted)">Paystack, Flutterwave and direct bank transfer are all available for secure checkout.</p></details></div></section>`;
+}
+
+function route() {
+  P = getProducts();
+  const h = location.hash.slice(1) || 'home';
+  if (nav) nav.classList.remove('open');
+  updateAccountButton();
+  updateWishlistButton();
+  bag();
+
+  if (h === 'home' || h === '') A.innerHTML = home();
+  else if (h === 'admin' || h === 'admin-login') { window.location.href = 'admin-login.html'; return; }
+  else if (h === 'shop') shop();
+  else if (CATS[h]) shop(h);
+  else if (/^p\d+$/.test(h) && pr(h)) prod(h);
+  else if (h === 'cart') cartV();
+  else if (h === 'checkout') checkout();
+  else if (h === 'about') about();
+  else if (h === 'contact') contact();
+  else if (h === 'login') loginPage();
+  else if (h === 'signup') signupPage();
+  else if (h === 'account') accountPage();
+  else if (h === 'wishlist') wishlistView();
+  else A.innerHTML = home();
+
+  const pageName = h === 'login' ? 'Login' : h === 'signup' ? 'Sign up' : h === 'account' ? 'Account' : h === 'wishlist' ? 'Wishlist' : CATS[h] || h || 'Home';
+  if (!/^p\d+$/.test(h)) document.title = 'NOMARA – ' + pageName;
+  window.scrollTo(0, 0);
+}
+
+// Hydrate catalog from Supabase cloud state if available
+async function hydrateStorefrontSupabase() {
+  if (!supabase || !SUPABASE_CFG.configured) return;
+  try {
+    const { data, error } = await supabase.from('admin_state').select('payload').eq('id', 'nomara').maybeSingle();
+    if (!error && data && data.payload && Array.isArray(data.payload.products)) {
+      safeStore.setItem(ADMIN_DATA_KEY, JSON.stringify(data.payload));
+      route();
+    }
+  } catch (err) {
+    console.warn('Storefront Supabase hydration notice:', err);
+  }
+}
+
+window.addEventListener('hashchange', route);
+
+// Live multi-tab synchronization with Admin
+window.addEventListener('storage', (e) => {
+  if (e.key === ADMIN_DATA_KEY) {
+    P = getProducts();
+    route();
+  }
+});
+
+// Discreet admin shortcut: Ctrl+Shift+A
+window.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+    window.location.href = 'admin-login.html';
+  }
+});
+
+function boot() {
+  bag();
+  updateAccountButton();
+  updateWishlistButton();
+  route();
+  hydrateStorefrontSupabase();
+
+  // Discreet secret: 3 clicks on footer watermark opens admin login
+  const watermark = document.querySelector('footer .big');
+  if (watermark) {
+    let clicks = 0;
+    watermark.style.cursor = 'default';
+    watermark.addEventListener('click', () => {
+      clicks++;
+      if (clicks >= 3) {
+        window.location.href = 'admin-login.html';
+      }
+      setTimeout(() => { clicks = 0; }, 2000);
+    });
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot);
+} else {
+  boot();
+}
+</script>
+</body>
+</html>
