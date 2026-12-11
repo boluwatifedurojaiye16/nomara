@@ -135,6 +135,26 @@
     .demo-hint strong {
       color: var(--gold);
     }
+    .auth-mode {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+    }
+    .auth-mode button {
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+      padding: 10px 12px;
+    }
+    .auth-mode button.active {
+      background: linear-gradient(135deg, #dcc18b, #c89a44);
+      color: #1f1613;
+    }
     .meta {
       margin-top: 18px;
       text-align: center;
@@ -154,6 +174,11 @@
     <h1>Private admin access</h1>
     <p>Only authorized NOMARA staff can access this dashboard.</p>
 
+    <div class="auth-mode" role="tablist" aria-label="Admin authentication mode">
+      <button type="button" id="loginMode" class="active" role="tab" aria-selected="true">Login</button>
+      <button type="button" id="signupMode" role="tab" aria-selected="false">Sign up</button>
+    </div>
+
     <form id="adminLoginForm">
       <label>
         Admin email
@@ -161,7 +186,7 @@
       </label>
       <label>
         Password
-        <input type="password" id="password" placeholder="Enter password" required />
+        <input type="password" id="password" placeholder="Enter password" minlength="6" required />
       </label>
       <button type="submit" id="submitBtn">Access dashboard</button>
       <div id="status" class="status" aria-live="polite"></div>
@@ -172,12 +197,13 @@
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.120.0/dist/umd/supabase.js'"></script>
   <script src="./supabase-config.js"></script>
   <script>
     const ADMIN_SESSION_KEY = 'nomaraAdminSession';
     const ADMIN_EMAIL = 'admin@nomara.ng';
     const SUPABASE_CFG = window.NOMARA_SUPABASE || {};
+    let authMode = 'login';
 
     async function signInWithSupabase(email, password) {
       const supabase = SUPABASE_CFG.client;
@@ -208,14 +234,74 @@
       }
     }
 
+    async function signUpWithSupabase(email, password) {
+      const supabase = SUPABASE_CFG.client;
+      if (!supabase || !SUPABASE_CFG.configured) {
+        return { success: false, reason: 'Supabase client is not fully configured.' };
+      }
+
+      const normalizedEmail = email.toLowerCase();
+      const allowed = (SUPABASE_CFG.adminEmails || [ADMIN_EMAIL]).map((value) => value.toLowerCase());
+      if (!allowed.includes(normalizedEmail)) {
+        return { success: false, reason: 'Only an authorized NOMARA admin email can be registered.' };
+      }
+
+      try {
+        const timeoutPromise = new Promise((_, reject) =>
+          setTimeout(() => reject(new Error('Connection timed out (3.5s).')), 3500)
+        );
+        const signUpPromise = supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.href,
+          },
+        });
+        const { data, error } = await Promise.race([signUpPromise, timeoutPromise]);
+
+        if (error) {
+          return { success: false, reason: error.message };
+        }
+
+        if (data?.session) {
+          localStorage.setItem(ADMIN_SESSION_KEY, 'supabase');
+          return { success: true, reason: 'Account created. Access granted.' };
+        }
+
+        return {
+          success: true,
+          confirmationRequired: true,
+          reason: 'Account created. Check your email to confirm it before logging in.',
+        };
+      } catch (err) {
+        return { success: false, reason: err?.message || 'Supabase unreachable.' };
+      }
+    }
+
     const form = document.getElementById('adminLoginForm');
     const status = document.getElementById('status');
     const submitBtn = document.getElementById('submitBtn');
+    const loginMode = document.getElementById('loginMode');
+    const signupMode = document.getElementById('signupMode');
 
     function setStatus(message, type) {
       status.textContent = message;
       status.className = 'status ' + (type || '');
     }
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const signingUp = mode === 'signup';
+      loginMode.classList.toggle('active', !signingUp);
+      signupMode.classList.toggle('active', signingUp);
+      loginMode.setAttribute('aria-selected', String(!signingUp));
+      signupMode.setAttribute('aria-selected', String(signingUp));
+      submitBtn.textContent = signingUp ? 'Create admin account' : 'Access dashboard';
+      setStatus('', '');
+    }
+
+    loginMode.addEventListener('click', () => setAuthMode('login'));
+    signupMode.addEventListener('click', () => setAuthMode('signup'));
 
     async function resumeAuthorizedSession() {
       if (!SUPABASE_CFG.configured || !SUPABASE_CFG.client) return;
@@ -238,24 +324,31 @@
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value.trim();
 
-      // 1. Attempt Supabase Auth
       let supabaseResult = { success: false };
       try {
-        supabaseResult = await signInWithSupabase(email, password);
+        supabaseResult = authMode === 'signup'
+          ? await signUpWithSupabase(email, password)
+          : await signInWithSupabase(email, password);
       } catch (e) {
         supabaseResult = { success: false, reason: e.message };
       }
 
       if (supabaseResult.success) {
-        localStorage.setItem(ADMIN_SESSION_KEY, 'supabase');
-        setStatus('Access granted (Supabase Auth). Redirecting...', 'success');
+        if (supabaseResult.confirmationRequired) {
+          submitBtn.disabled = false;
+          setAuthMode('login');
+          setStatus(supabaseResult.reason, 'success');
+          return;
+        }
+
+        setStatus(supabaseResult.reason || 'Access granted (Supabase Auth). Redirecting...', 'success');
         setTimeout(() => { window.location.href = 'admin.html'; }, 300);
         return;
       }
 
       submitBtn.disabled = false;
       const errorMsg = supabaseResult.reason
-        ? 'Login failed: ' + supabaseResult.reason
+        ? (authMode === 'signup' ? 'Sign up failed: ' : 'Login failed: ') + supabaseResult.reason
         : 'Incorrect email or password.';
       setStatus(errorMsg, 'error');
     });
